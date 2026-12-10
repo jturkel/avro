@@ -1,0 +1,14 @@
+# frozen_string_literal: true
+
+# Local benchmarking/profiling only; not intended for upstream. Run from lang/ruby with
+# BUNDLE_GEMFILE=benchmarks/Gemfile.
+eval_gemfile File.expand_path('../Gemfile', __dir__)
+
+# bigdecimal is no longer a default gem as of Ruby 3.4
+gem 'bigdecimal'
+gem 'benchmark-ips'
+gem 'vernier'
+# These are no longer default gems as of Ruby 4.0 but are required by the pinned rubocop
+gem 'ostruct'
+gem 'base64'
+gem 'benchmark'
